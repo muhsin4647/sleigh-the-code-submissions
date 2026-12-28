@@ -1,0 +1,6 @@
+{
+  "name": "Codemas Tree",
+  "description": "A community virtual Christmas tree showcasing coded ornaments, bells, gifts, sweaters, snowflakes, and animated creations alongside each creator's name.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
