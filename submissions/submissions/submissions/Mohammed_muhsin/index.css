@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-pine-950: #07100d;
+  --color-pine-900: #0b1612;
+  --color-pine-850: #10201a;
+  --color-pine-800: #152821;
+  --color-brass-300: #ecd08f;
+  --color-brass-400: #dfb463;
+  --color-brass-500: #c8973f;
+  --color-holly-500: #c14443;
+  --color-holly-600: #9e2f2e;
+  --color-ivory-50: #faf7f2;
+  --color-ivory-100: #f5efe4;
+  --color-sage-300: #b5c2ba;
+  --color-sage-400: #92a298;
+  --color-sage-500: #6f8076;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: #0b1612;
+  color: #f5efe4;
+}
+
+body {
+  overflow-x: clip;
+  background-color: #0b1612;
+  color: #f5efe4;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+@keyframes ornament-sway {
+  0%, 100% {
+    transform: rotate(-3.2deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes ornament-sway-alt {
+  0%, 100% {
+    transform: rotate(2.6deg);
+  }
+  50% {
+    transform: rotate(-2.8deg);
+  }
+}
+
+@keyframes ornament-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ornament-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes candle-flicker {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scaleY(1);
+  }
+  30% {
+    opacity: 1;
+    transform: scaleY(1.06);
+  }
+  65% {
+    opacity: 0.8;
+    transform: scaleY(0.95);
+  }
+}
+
+@keyframes light-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes nose-glow {
+  0%, 100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes bell-ring {
+  0%, 72%, 100% {
+    transform: rotate(0deg);
+  }
+  78% {
+    transform: rotate(10deg);
+  }
+  84% {
+    transform: rotate(-9deg);
+  }
+  90% {
+    transform: rotate(6deg);
+  }
+  95% {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes santa-sprint-across {
+  0% {
+    transform: translateX(-180px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 180px));
+  }
+}
+
+@keyframes santa-bounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1.5deg);
+  }
+}
+
+@keyframes leg-swing-a {
+  0%, 100% {
+    transform: rotate(26deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes leg-swing-b {
+  0%, 100% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(28deg);
+  }
+}
+
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(0, -24px, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--snow-opacity, 0.65);
+  }
+  88% {
+    opacity: var(--snow-opacity, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 32px), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes mini-snow {
+  0% {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(34px);
+    opacity: 0;
+  }
+}
+
+.anim-sway {
+  transform-origin: 50% 6%;
+  animation: ornament-sway 4.4s ease-in-out infinite;
+}
+
+.anim-sway-alt {
+  transform-origin: 50% 6%;
+  animation: ornament-sway-alt 5.2s ease-in-out infinite;
+}
+
+.anim-spin-slow {
+  transform-origin: 50% 50%;
+  animation: ornament-spin-slow 18s linear infinite;
+}
+
+.anim-bob {
+  animation: ornament-bob 3.6s ease-in-out infinite;
+}
+
+.anim-bell-ring {
+  transform-origin: 50% 10%;
+  animation: bell-ring 4.8s ease-in-out infinite;
+}
+
+.anim-flicker {
+  transform-origin: 50% 80%;
+  animation: candle-flicker 1.9s ease-in-out infinite;
+}
+
+.anim-twinkle {
+  transform-origin: center;
+  animation: light-twinkle 2.6s ease-in-out infinite;
+}
+
+.anim-santa-track {
+  animation: santa-sprint-across 16s linear infinite;
+}
+
+.anim-santa-bounce {
+  animation: santa-bounce 0.42s ease-in-out infinite;
+}
+
+.anim-leg-a {
+  transform-origin: 50% 8%;
+  animation: leg-swing-a 0.42s ease-in-out infinite;
+}
+
+.anim-leg-b {
+  transform-origin: 50% 8%;
+  animation: leg-swing-b 0.42s ease-in-out infinite;
+}
+
+.anim-nose-glow {
+  animation: nose-glow 2s ease-in-out infinite;
+}
+
+.anim-mini-snow {
+  animation: mini-snow 3.2s linear infinite;
+}
+
+.animate-snow-flake {
+  animation: snowfall-drift var(--snow-duration, 14s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-sway,
+  .anim-sway-alt,
+  .anim-spin-slow,
+  .anim-bob,
+  .anim-bell-ring,
+  .anim-flicker,
+  .anim-twinkle,
+  .anim-santa-track,
+  .anim-santa-bounce,
+  .anim-leg-a,
+  .anim-leg-b,
+  .anim-nose-glow,
+  .anim-mini-snow,
+  .animate-snow-flake {
+    animation: none !important;
+  }
+}
+
+/* Custom subtle scrollbars for code viewer */
+.codemas-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.codemas-scroll::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.codemas-scroll::-webkit-scrollbar-thumb {
+  background: rgba(223, 180, 99, 0.25);
+  border-radius: 9999px;
+}
+
+.codemas-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(223, 180, 99, 0.45);
+}
